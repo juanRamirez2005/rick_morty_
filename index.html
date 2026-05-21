@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rick and Morty - Explorador de Personajes</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1 class="logo">
+                <span class="logo-rick">Rick</span>
+                <span class="logo-and">and</span>
+                <span class="logo-morty">Morty</span>
+            </h1>
+            <p class="subtitle">Explorador de Personajes del Multiverso</p>
+        </div>
+        <div class="portal-effect"></div>
+        <div class="user-bar">
+            <span class="user-greeting">👤 <span id="userGreeting">...</span></span>
+            <button id="logoutBtn" class="logout-btn">Cerrar sesión</button>
+        </div>
+    </header>
+
+    <nav class="nav-tabs">
+        <button class="tab-btn active" data-tab="all">
+            <span class="tab-icon">🌌</span>
+            <span>Todos los Personajes</span>
+        </button>
+        <button class="tab-btn" data-tab="favorites">
+            <span class="tab-icon">⭐</span>
+            <span>Mis Favoritos</span>
+            <span class="fav-counter" id="favCounter">0</span>
+        </button>
+        <button class="tab-btn" data-tab="hangman">
+            <span class="tab-icon">🎯</span>
+            <span>Ahorcado</span>
+        </button>
+    </nav>
+
+    <section class="filters">
+        <div class="filter-group">
+            <input type="text" id="searchInput" class="filter-input" placeholder="🔍 Buscar por nombre...">
+        </div>
+        <div class="filter-group">
+            <select id="statusFilter" class="filter-select">
+                <option value="">Estado: Todos</option>
+                <option value="alive">Vivo</option>
+                <option value="dead">Muerto</option>
+                <option value="unknown">Desconocido</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <select id="speciesFilter" class="filter-select">
+                <option value="">Especie: Todas</option>
+                <option value="human">Humano</option>
+                <option value="alien">Alien</option>
+                <option value="humanoid">Humanoide</option>
+                <option value="robot">Robot</option>
+                <option value="animal">Animal</option>
+                <option value="mythological creature">Criatura Mitológica</option>
+                <option value="poopybutthole">Poopybutthole</option>
+                <option value="cronenberg">Cronenberg</option>
+                <option value="disease">Enfermedad</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <select id="genderFilter" class="filter-select">
+                <option value="">Género: Todos</option>
+                <option value="female">Femenino</option>
+                <option value="male">Masculino</option>
+                <option value="genderless">Sin género</option>
+                <option value="unknown">Desconocido</option>
+            </select>
+        </div>
+        <button id="clearFilters" class="clear-btn">Limpiar Filtros</button>
+    </section>
+
+    <!-- Sección Ahorcado -->
+    <section id="hangmanSection" class="hangman-section hidden">
+        <!-- Selección de dificultad -->
+        <div id="hangmanStart" class="hangman-start">
+            <h2 class="hangman-title">¿Quién es este personaje?</h2>
+            <p class="hangman-subtitle">Adivina el nombre del personaje del multiverso</p>
+
+            <div class="difficulty-grid">
+                <button class="difficulty-btn" data-level="facil">
+                    <span class="diff-icon">🌱</span>
+                    <span class="diff-name">Fácil</span>
+                    <span class="diff-info">Nombre corto · 8 intentos</span>
+                    <span class="diff-info">Imagen visible + datos</span>
+                </button>
+                <button class="difficulty-btn" data-level="medio">
+                    <span class="diff-icon">⚡</span>
+                    <span class="diff-name">Medio</span>
+                    <span class="diff-info">Nombre medio · 6 intentos</span>
+                    <span class="diff-info">Imagen difuminada</span>
+                </button>
+                <button class="difficulty-btn" data-level="dificil">
+                    <span class="diff-icon">🔥</span>
+                    <span class="diff-name">Difícil</span>
+                    <span class="diff-info">Nombre largo · 5 intentos</span>
+                    <span class="diff-info">Solo silueta</span>
+                </button>
+            </div>
+
+            <div class="stats-summary">
+                <div class="stat">
+                    <span class="stat-label">Victorias</span>
+                    <span class="stat-value" id="totalWins">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Derrotas</span>
+                    <span class="stat-value" id="totalLosses">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Racha actual</span>
+                    <span class="stat-value" id="currentStreak">0</span>
+                </div>
+            </div>
+            <button id="resetStats" class="reset-stats-btn">Reiniciar estadísticas</button>
+        </div>
+
+        <!-- Pantalla de juego -->
+        <div id="hangmanGame" class="hangman-game hidden">
+            <div class="game-header">
+                <button id="backToStartBtn" class="back-btn">← Cambiar dificultad</button>
+                <div class="game-info">
+                    <span class="info-chip" id="levelChip">Fácil</span>
+                </div>
+                <div class="attempts-info">
+                    <span class="attempts-label">Intentos:</span>
+                    <span id="attemptsLeft" class="attempts-value">8</span>
+                </div>
+            </div>
+
+            <div id="hangmanLoader" class="loader hidden">
+                <div class="portal"></div>
+                <p>Buscando personaje en el multiverso...</p>
+            </div>
+
+            <div id="hangmanContent" class="game-content hidden">
+                <div class="hangman-left">
+                    <svg id="hangmanSvg" viewBox="0 0 200 250" class="hangman-svg" aria-label="Figura del ahorcado">
+                        <line id="part-base" class="hangman-part" x1="20" y1="230" x2="120" y2="230" />
+                        <line id="part-pole" class="hangman-part" x1="50" y1="230" x2="50" y2="20" />
+                        <line id="part-beam" class="hangman-part" x1="50" y1="20" x2="140" y2="20" />
+                        <line id="part-rope" class="hangman-part" x1="140" y1="20" x2="140" y2="45" />
+                        <circle id="part-head" class="hangman-part" cx="140" cy="60" r="15" fill="none" />
+                        <line id="part-body" class="hangman-part" x1="140" y1="75" x2="140" y2="135" />
+                        <line id="part-arm-left" class="hangman-part" x1="140" y1="90" x2="115" y2="115" />
+                        <line id="part-arm-right" class="hangman-part" x1="140" y1="90" x2="165" y2="115" />
+                        <line id="part-leg-left" class="hangman-part" x1="140" y1="135" x2="118" y2="170" />
+                        <line id="part-leg-right" class="hangman-part" x1="140" y1="135" x2="162" y2="170" />
+                        <g id="part-face" class="hangman-part hangman-face">
+                            <line x1="134" y1="56" x2="138" y2="60" />
+                            <line x1="138" y1="56" x2="134" y2="60" />
+                            <line x1="142" y1="56" x2="146" y2="60" />
+                            <line x1="146" y1="56" x2="142" y2="60" />
+                            <path d="M 134 68 Q 140 72 146 68" fill="none" />
+                        </g>
+                    </svg>
+                </div>
+
+                <div class="hangman-center">
+                    <div class="mystery-char">
+                        <div class="char-image-wrapper" id="charImageWrapper">
+                            <img id="charImage" class="char-image" alt="Personaje misterioso">
+                        </div>
+                        <div class="char-clues" id="charClues"></div>
+                    </div>
+                </div>
+
+                <div class="hangman-right">
+                    <div class="word-display" id="wordDisplay"></div>
+                </div>
+            </div>
+
+            <div class="keyboard" id="keyboard"></div>
+        </div>
+
+        <!-- Modal fin de juego -->
+        <div id="endModal" class="modal hidden">
+            <div class="modal-content">
+                <div id="endIcon" class="end-icon">🎉</div>
+                <h2 id="endTitle" class="end-title">¡Adivinaste!</h2>
+                <p id="endMessage" class="end-message"></p>
+                <div class="end-character">
+                    <img id="endCharImage" alt="">
+                    <div class="end-character-info">
+                        <span class="end-word-label">El personaje era:</span>
+                        <span id="endWord" class="end-word-value"></span>
+                        <span id="endCharDetails" class="end-char-details"></span>
+                    </div>
+                </div>
+                <div class="end-buttons">
+                    <button id="playAgainBtn" class="primary-btn">Otro personaje</button>
+                    <button id="changeLevelBtn" class="secondary-btn">Cambiar dificultad</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <div id="loader" class="loader hidden">
+            <div class="portal"></div>
+            <p>Abriendo portal...</p>
+        </div>
+
+        <div id="emptyState" class="empty-state hidden">
+            <div class="empty-icon">👽</div>
+            <h2>No se encontraron personajes</h2>
+            <p>Intenta con otros filtros o revisa tus favoritos.</p>
+        </div>
+
+        <div id="charactersGrid" class="characters-grid"></div>
+
+        <div id="pagination" class="pagination hidden">
+            <button id="prevBtn" class="page-btn">← Anterior</button>
+            <span id="pageInfo" class="page-info">Página 1 de 1</span>
+            <button id="nextBtn" class="page-btn">Siguiente →</button>
+        </div>
+    </main>
+
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">✕</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Hecho con 🧪 usando la <a href="https://rickandmortyapi.com/" target="_blank">Rick and Morty API</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

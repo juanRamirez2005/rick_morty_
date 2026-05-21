@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rick and Morty - Iniciar sesión</title>
+    <link rel="stylesheet" href="login.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="portal-bg"></div>
+
+    <main class="auth-wrapper">
+        <div class="auth-card">
+            <h1 class="auth-logo">
+                <span class="logo-rick">Rick</span>
+                <span class="logo-and">and</span>
+                <span class="logo-morty">Morty</span>
+            </h1>
+            <p class="auth-subtitle">Accede al multiverso</p>
+
+            <div class="tab-switch">
+                <button id="tabLogin" class="auth-tab active" type="button">Iniciar sesión</button>
+                <button id="tabRegister" class="auth-tab" type="button">Crear cuenta</button>
+            </div>
+
+            <!-- LOGIN -->
+            <form id="loginForm" class="auth-form active" novalidate>
+                <div class="field">
+                    <label for="loginUsername">Usuario</label>
+                    <input id="loginUsername" name="username" type="text" autocomplete="username" required>
+                </div>
+                <div class="field">
+                    <label for="loginPassword">Contraseña</label>
+                    <input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+                </div>
+                <div id="loginError" class="auth-error"></div>
+                <button type="submit" class="auth-submit">Entrar</button>
+            </form>
+
+            <!-- REGISTER -->
+            <form id="registerForm" class="auth-form" novalidate>
+                <div class="field">
+                    <label for="regUsername">Usuario</label>
+                    <input id="regUsername" name="username" type="text" autocomplete="username" required minlength="3" maxlength="50">
+                </div>
+                <div class="field">
+                    <label for="regPassword">Contraseña</label>
+                    <input id="regPassword" name="password" type="password" autocomplete="new-password" required minlength="4">
+                </div>
+                <div class="field">
+                    <label for="regPassword2">Confirmar contraseña</label>
+                    <input id="regPassword2" name="password2" type="password" autocomplete="new-password" required minlength="4">
+                </div>
+                <div id="registerError" class="auth-error"></div>
+                <button type="submit" class="auth-submit">Crear cuenta</button>
+            </form>
+        </div>
+    </main>
+
+    <script src="login.js"></script>
+</body>
+</html>

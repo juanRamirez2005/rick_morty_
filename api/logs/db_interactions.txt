@@ -1,0 +1,503 @@
+================================================================
+Archivo de auditoría: interacciones con la base de datos
+----------------------------------------------------------------
+Cada bloque registra una operación PDO ejecutada por la API:
+  - CONEXIÓN ABIERTA / FALLIDA
+  - STATEMENT EXECUTE  (prepare + execute, con SQL y parámetros)
+  - EXEC / QUERY       (SQL directo)
+  - BEGIN TRANSACTION / COMMIT / ROLLBACK
+
+Campos por entrada:
+  Petición : método HTTP y URI que originó la consulta
+  Sesión   : usuario autenticado (si lo hay)
+  SQL      : sentencia preparada (parámetros como ?)
+  Params   : valores enviados (las contraseñas se enmascaran)
+  Result   : ok / filas afectadas / valor devuelto
+  Error    : mensaje de excepción si la operación falló
+================================================================
+================================================================
+[2026-05-15 01:55:43.324] CONEXIÓN ABIERTA
+Petición : POST /aplicacion_dinamica/api/hangman.php  (IP: ::1)
+Sesión   : user_id=1 username=makrom
+SQL      : sqlsrv:Server=localhost,1433;Database=RickMortyApp;TrustServerCertificate=true;Encrypt=true
+Params   : {"user":"dba.eam"}
+Result   : true
+================================================================
+[2026-05-15 01:55:43.329] STATEMENT EXECUTE
+Petición : POST /aplicacion_dinamica/api/hangman.php  (IP: ::1)
+Sesión   : user_id=1 username=makrom
+SQL      : SELECT victorias, derrotas, racha_actual, racha_maxima FROM dbo.EstadisticasAhorcado WHERE usuario_id = ?
+Params   : [1]
+Result   : {"ok":true,"filas_afectadas":-1}
+================================================================
+[2026-05-15 01:55:43.337] STATEMENT EXECUTE
+Petición : POST /aplicacion_dinamica/api/hangman.php  (IP: ::1)
+Sesión   : user_id=1 username=makrom
+SQL      : UPDATE dbo.EstadisticasAhorcado SET victorias = 0, derrotas = 0, racha_actual = 0, racha_maxima = 0, fecha_actualizacion = GETDATE() WHERE usuario_id = ?
+Params   : [1]
+Result   : {"ok":true,"filas_afectadas":1}
+================================================================
+[2026-05-15 01:55:43.338] STATEMENT EXECUTE
+Petición : POST /aplicacion_dinamica/api/hangman.php  (IP: ::1)
+Sesión   : user_id=1 username=makrom
+SQL      : SELECT victorias, derrotas, racha_actual, racha_maxima FROM dbo.EstadisticasAhorcado WHERE usuario_id = ?
+Params   : [1]
+Result   : {"ok":true,"filas_afectadas":-1}
+================================================================
+[2026-05-21 20:20:00.293] CONEXIÓN ABIERTA
+Petición : POST /aplicacion_dinamica/api/login.php  (IP: ::1)
+Sesión   : no autenticado
+SQL      : sqlsrv:Server=localhost,1433;Database=RickMortyApp;TrustServerCertificate=true;Encrypt=true
+Params   : {"user":"dba.eam"}
+Result   : true
+================================================================
+[2026-05-21 20:20:00.328] STATEMENT EXECUTE
+Petición : POST /aplicacion_dinamica/api/login.php  (IP: ::1)
+Sesión   : no autenticado
+SQL      : SELECT id, username, password_hash FROM dbo.Usuarios WHERE username = ?
+Params   : ["makrom"]
+Result   : {"ok":true,"filas_afectadas":-1}
+================================================================
+[2026-05-21 20:20:12.452] CONEXIÓN ABIERTA
+Petición : POST /aplicacion_dinamica/api/register.php  (IP: ::1)
+Sesión   : no autenticado
+SQL      : sqlsrv:Server=localhost,1433;Database=RickMortyApp;TrustServerCertificate=true;Encrypt=true
+Params   : {"user":"dba.eam"}
+Result   : true
+================================================================
+[2026-05-21 20:20:12.454] STATEMENT EXECUTE
+Petición : POST /aplicacion_dinamica/api/register.php  (IP: ::1)
+Sesión   : no autenticado
+SQL      : SELECT id FROM dbo.Usuarios WHERE username = ?
+Params   : ["makrom"]
+Result   : {"ok":true,"filas_afectadas":-1}
+================================================================
+[2026-05-21 20:20:25.033] CONEXIÓN ABIERTA
+Petición : POST /aplicacion_dinamica/api/register.php  (IP: ::1)
+Sesión   : no autenticado
+SQL      : sqlsrv:Server=localhost,1433;Database=RickMortyApp;TrustServerCertificate=true;Encrypt=true
+Params   : {"user":"dba.eam"}
+Result   : true
+================================================================
+[2026-05-21 20:20:25.034] STATEMENT EXECUTE
+Petición : POST /aplicacion_dinamica/api/register.php  (IP: ::1)
+Sesión   : no autenticado
+SQL      : SELECT id FROM dbo.Usuarios WHERE username = ?
+Params   : ["makrom"]
+Result   : {"ok":true,"filas_afectadas":-1}
+================================================================
+[2026-05-21 20:20:28.040] CONEXIÓN ABIERTA
+Petición : POST /aplicacion_dinamica/api/register.php  (IP: ::1)
+Sesión   : no autenticado
+SQL      : sqlsrv:Server=localhost,1433;Database=RickMortyApp;TrustServerCertificate=true;Encrypt=true
+Params   : {"user":"dba.eam"}
+Result   : true
+================================================================
+[2026-05-21 20:20:28.042] STATEMENT EXECUTE
+Petición : POST /aplicacion_dinamica/api/register.php  (IP: ::1)
+Sesión   : no autenticado
+SQL      : SELECT id FROM dbo.Usuarios WHERE username = ?
+Params   : ["makrom65"]
+Result   : {"ok":true,"filas_afectadas":0}
+================================================================
+[2026-05-21 20:20:28.100] BEGIN TRANSACTION
+Petición : POST /aplicacion_dinamica/api/register.php  (IP: ::1)
+Sesión   : no autenticado
+Params   : (sin parámetros)
+Result   : true
+================================================================
+[2026-05-21 20:20:28.104] STATEMENT EXECUTE
+Petición : POST /aplicacion_dinamica/api/register.php  (IP: ::1)
+Sesión   : no autenticado
+SQL      : INSERT INTO dbo.Usuarios (username, password_hash) OUTPUT INSERTED.id VALUES (?, ?)
+Params   : ["makrom65","$2y$10$5abQe3x8Ky5FU2qSyUCzbOAK3baR.qbUDrWAnSrM/nJvegD6cU5Le"]
+Result   : {"ok":true,"filas_afectadas":-1}
+================================================================
+[2026-05-21 20:20:28.111] STATEMENT EXECUTE
+Petición : POST /aplicacion_dinamica/api/register.php  (IP: ::1)
+Sesión   : no autenticado
+SQL      : INSERT INTO dbo.EstadisticasAhorcado (usuario_id) VALUES (?)
+Params   : [2]
+Result   : {"ok":true,"filas_afectadas":1}
+================================================================
+[2026-05-21 20:20:28.112] COMMIT
+Petición : POST /aplicacion_dinamica/api/register.php  (IP: ::1)
+Sesión   : no autenticado
+Params   : (sin parámetros)
+Result   : true
+================================================================
+[2026-05-21 20:20:28.216] CONEXIÓN ABIERTA
+Petición : GET /aplicacion_dinamica/api/favorites.php  (IP: ::1)
+Sesión   : user_id=2 username=makrom65
+SQL      : sqlsrv:Server=localhost,1433;Database=RickMortyApp;TrustServerCertificate=true;Encrypt=true
+Params   : {"user":"dba.eam"}
+Result   : true
+================================================================
+[2026-05-21 20:20:28.220] STATEMENT EXECUTE
+Petición : GET /aplicacion_dinamica/api/favorites.php  (IP: ::1)
+Sesión   : user_id=2 username=makrom65
+SQL      : SELECT personaje_id AS id, nombre AS name, imagen AS image, especie AS species, estado AS status, genero AS gender, origen AS origin_name, ubicacion AS location_name, fecha_agregado FROM dbo.PersonajesFavoritos WHERE usuario_id = ? ORDER BY fecha_agregado DESC
+Params   : [2]
+Result   : {"ok":true,"filas_afectadas":0}
+================================================================
+[2026-05-21 20:20:28.253] CONEXIÓN ABIERTA
+Petición : GET /aplicacion_dinamica/api/hangman.php  (IP: ::1)
+Sesión   : user_id=2 username=makrom65
+SQL      : sqlsrv:Server=localhost,1433;Database=RickMortyApp;TrustServerCertificate=true;Encrypt=true
+Params   : {"user":"dba.eam"}
+Result   : true
+================================================================
+[2026-05-21 20:20:28.256] STATEMENT EXECUTE
+Petición : GET /aplicacion_dinamica/api/hangman.php  (IP: ::1)
+Sesión   : user_id=2 username=makrom65
+SQL      : SELECT victorias, derrotas, racha_actual, racha_maxima FROM dbo.EstadisticasAhorcado WHERE usuario_id = ?
+Params   : [2]
+Result   : {"ok":true,"filas_afectadas":-1}
+================================================================
+[2026-05-21 20:21:09.457] CONEXIÓN ABIERTA
+Petición : POST /aplicacion_dinamica/api/favorites.php  (IP: ::1)
+Sesión   : user_id=2 username=makrom65
+SQL      : sqlsrv:Server=localhost,1433;Database=RickMortyApp;TrustServerCertificate=true;Encrypt=true
+Params   : {"user":"dba.eam"}
+Result   : true
+================================================================
+[2026-05-21 20:21:09.460] STATEMENT EXECUTE
+Petición : POST /aplicacion_dinamica/api/favorites.php  (IP: ::1)
+Sesión   : user_id=2 username=makrom65
+SQL      : SELECT id FROM dbo.PersonajesFavoritos WHERE usuario_id = ? AND personaje_id = ?
+Params   : [2,3]
+Result   : {"ok":true,"filas_afectadas":0}
+================================================================
+[2026-05-21 20:21:09.465] STATEMENT EXECUTE
+Petición : POST /aplicacion_dinamica/api/favorites.php  (IP: ::1)
+Sesión   : user_id=2 username=makrom65
+SQL      : INSERT INTO dbo.PersonajesFavoritos (usuario_id, personaje_id, nombre, imagen, especie, estado, genero, origen, ubicacion) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+Params   : [2,3,"Summer Smith","https://rickandmortyapi.com/api/character/avatar/3.jpeg","Human","Alive","Female","Earth (Replacement Dimension)","Earth (Replacement Dimension)"]
+Result   : {"ok":true,"filas_afectadas":1}
+================================================================
+[2026-05-21 20:21:10.202] CONEXIÓN ABIERTA
+Petición : POST /aplicacion_dinamica/api/favorites.php  (IP: ::1)
+Sesión   : user_id=2 username=makrom65
+SQL      : sqlsrv:Server=localhost,1433;Database=RickMortyApp;TrustServerCertificate=true;Encrypt=true
+Params   : {"user":"dba.eam"}
+Result   : true
+================================================================
+[2026-05-21 20:21:10.208] STATEMENT EXECUTE
+Petición : POST /aplicacion_dinamica/api/favorites.php  (IP: ::1)
+Sesión   : user_id=2 username=makrom65
+SQL      : SELECT id FROM dbo.PersonajesFavoritos WHERE usuario_id = ? AND personaje_id = ?
+Params   : [2,2]
+Result   : {"ok":true,"filas_afectadas":0}
+================================================================
+[2026-05-21 20:21:10.211] STATEMENT EXECUTE
+Petición : POST /aplicacion_dinamica/api/favorites.php  (IP: ::1)
+Sesión   : user_id=2 username=makrom65
+SQL      : INSERT INTO dbo.PersonajesFavoritos (usuario_id, personaje_id, nombre, imagen, especie, estado, genero, origen, ubicacion) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+Params   : [2,2,"Morty Smith","https://rickandmortyapi.com/api/character/avatar/2.jpeg","Human","Alive","Male","unknown","Citadel of Ricks"]
+Result   : {"ok":true,"filas_afectadas":1}
+================================================================
+[2026-05-21 20:21:11.160] CONEXIÓN ABIERTA
+Petición : GET /aplicacion_dinamica/api/favorites.php  (IP: ::1)
+Sesión   : user_id=2 username=makrom65
+SQL      : sqlsrv:Server=localhost,1433;Database=RickMortyApp;TrustServerCertificate=true;Encrypt=true
+Params   : {"user":"dba.eam"}
+Result   : true
+================================================================
+[2026-05-21 20:21:11.163] STATEMENT EXECUTE
+Petición : GET /aplicacion_dinamica/api/favorites.php  (IP: ::1)
+Sesión   : user_id=2 username=makrom65
+SQL      : SELECT personaje_id AS id, nombre AS name, imagen AS image, especie AS species, estado AS status, genero AS gender, origen AS origin_name, ubicacion AS location_name, fecha_agregado FROM dbo.PersonajesFavoritos WHERE usuario_id = ? ORDER BY fecha_agregado DESC
+Params   : [2]
+Result   : {"ok":true,"filas_afectadas":-1}
+================================================================
+[2026-05-21 20:21:11.172] CONEXIÓN ABIERTA
+Petición : GET /aplicacion_dinamica/api/hangman.php  (IP: ::1)
+Sesión   : user_id=2 username=makrom65
+SQL      : sqlsrv:Server=localhost,1433;Database=RickMortyApp;TrustServerCertificate=true;Encrypt=true
+Params   : {"user":"dba.eam"}
+Result   : true
+================================================================
+[2026-05-21 20:21:11.174] STATEMENT EXECUTE
+Petición : GET /aplicacion_dinamica/api/hangman.php  (IP: ::1)
+Sesión   : user_id=2 username=makrom65
+SQL      : SELECT victorias, derrotas, racha_actual, racha_maxima FROM dbo.EstadisticasAhorcado WHERE usuario_id = ?
+Params   : [2]
+Result   : {"ok":true,"filas_afectadas":-1}
+================================================================
+[2026-05-21 20:21:11.962] CONEXIÓN ABIERTA
+Petición : GET /aplicacion_dinamica/api/favorites.php  (IP: ::1)
+Sesión   : user_id=2 username=makrom65
+SQL      : sqlsrv:Server=localhost,1433;Database=RickMortyApp;TrustServerCertificate=true;Encrypt=true
+Params   : {"user":"dba.eam"}
+Result   : true
+================================================================
+[2026-05-21 20:21:11.963] STATEMENT EXECUTE
+Petición : GET /aplicacion_dinamica/api/favorites.php  (IP: ::1)
+Sesión   : user_id=2 username=makrom65
+SQL      : SELECT personaje_id AS id, nombre AS name, imagen AS image, especie AS species, estado AS status, genero AS gender, origen AS origin_name, ubicacion AS location_name, fecha_agregado FROM dbo.PersonajesFavoritos WHERE usuario_id = ? ORDER BY fecha_agregado DESC
+Params   : [2]
+Result   : {"ok":true,"filas_afectadas":-1}
+================================================================
+[2026-05-21 20:21:11.972] CONEXIÓN ABIERTA
+Petición : GET /aplicacion_dinamica/api/hangman.php  (IP: ::1)
+Sesión   : user_id=2 username=makrom65
+SQL      : sqlsrv:Server=localhost,1433;Database=RickMortyApp;TrustServerCertificate=true;Encrypt=true
+Params   : {"user":"dba.eam"}
+Result   : true
+================================================================
+[2026-05-21 20:21:11.974] STATEMENT EXECUTE
+Petición : GET /aplicacion_dinamica/api/hangman.php  (IP: ::1)
+Sesión   : user_id=2 username=makrom65
+SQL      : SELECT victorias, derrotas, racha_actual, racha_maxima FROM dbo.EstadisticasAhorcado WHERE usuario_id = ?
+Params   : [2]
+Result   : {"ok":true,"filas_afectadas":-1}
+================================================================
+[2026-05-21 20:21:25.863] CONEXIÓN ABIERTA
+Petición : GET /aplicacion_dinamica/api/favorites.php  (IP: ::1)
+Sesión   : user_id=2 username=makrom65
+SQL      : sqlsrv:Server=localhost,1433;Database=RickMortyApp;TrustServerCertificate=true;Encrypt=true
+Params   : {"user":"dba.eam"}
+Result   : true
+================================================================
+[2026-05-21 20:21:25.864] STATEMENT EXECUTE
+Petición : GET /aplicacion_dinamica/api/favorites.php  (IP: ::1)
+Sesión   : user_id=2 username=makrom65
+SQL      : SELECT personaje_id AS id, nombre AS name, imagen AS image, especie AS species, estado AS status, genero AS gender, origen AS origin_name, ubicacion AS location_name, fecha_agregado FROM dbo.PersonajesFavoritos WHERE usuario_id = ? ORDER BY fecha_agregado DESC
+Params   : [2]
+Result   : {"ok":true,"filas_afectadas":-1}
+================================================================
+[2026-05-21 20:21:25.871] CONEXIÓN ABIERTA
+Petición : GET /aplicacion_dinamica/api/hangman.php  (IP: ::1)
+Sesión   : user_id=2 username=makrom65
+SQL      : sqlsrv:Server=localhost,1433;Database=RickMortyApp;TrustServerCertificate=true;Encrypt=true
+Params   : {"user":"dba.eam"}
+Result   : true
+================================================================
+[2026-05-21 20:21:25.872] STATEMENT EXECUTE
+Petición : GET /aplicacion_dinamica/api/hangman.php  (IP: ::1)
+Sesión   : user_id=2 username=makrom65
+SQL      : SELECT victorias, derrotas, racha_actual, racha_maxima FROM dbo.EstadisticasAhorcado WHERE usuario_id = ?
+Params   : [2]
+Result   : {"ok":true,"filas_afectadas":-1}
+================================================================
+[2026-05-21 20:21:28.930] CONEXIÓN ABIERTA
+Petición : GET /aplicacion_dinamica/api/favorites.php  (IP: ::1)
+Sesión   : user_id=2 username=makrom65
+SQL      : sqlsrv:Server=localhost,1433;Database=RickMortyApp;TrustServerCertificate=true;Encrypt=true
+Params   : {"user":"dba.eam"}
+Result   : true
+================================================================
+[2026-05-21 20:21:28.932] STATEMENT EXECUTE
+Petición : GET /aplicacion_dinamica/api/favorites.php  (IP: ::1)
+Sesión   : user_id=2 username=makrom65
+SQL      : SELECT personaje_id AS id, nombre AS name, imagen AS image, especie AS species, estado AS status, genero AS gender, origen AS origin_name, ubicacion AS location_name, fecha_agregado FROM dbo.PersonajesFavoritos WHERE usuario_id = ? ORDER BY fecha_agregado DESC
+Params   : [2]
+Result   : {"ok":true,"filas_afectadas":-1}
+================================================================
+[2026-05-21 20:21:28.938] CONEXIÓN ABIERTA
+Petición : GET /aplicacion_dinamica/api/hangman.php  (IP: ::1)
+Sesión   : user_id=2 username=makrom65
+SQL      : sqlsrv:Server=localhost,1433;Database=RickMortyApp;TrustServerCertificate=true;Encrypt=true
+Params   : {"user":"dba.eam"}
+Result   : true
+================================================================
+[2026-05-21 20:21:28.940] STATEMENT EXECUTE
+Petición : GET /aplicacion_dinamica/api/hangman.php  (IP: ::1)
+Sesión   : user_id=2 username=makrom65
+SQL      : SELECT victorias, derrotas, racha_actual, racha_maxima FROM dbo.EstadisticasAhorcado WHERE usuario_id = ?
+Params   : [2]
+Result   : {"ok":true,"filas_afectadas":-1}
+================================================================
+[2026-05-21 20:22:15.300] CONEXIÓN ABIERTA
+Petición : GET /aplicacion_dinamica/api/favorites.php  (IP: ::1)
+Sesión   : user_id=2 username=makrom65
+SQL      : sqlsrv:Server=localhost,1433;Database=RickMortyApp;TrustServerCertificate=true;Encrypt=true
+Params   : {"user":"dba.eam"}
+Result   : true
+================================================================
+[2026-05-21 20:22:15.302] STATEMENT EXECUTE
+Petición : GET /aplicacion_dinamica/api/favorites.php  (IP: ::1)
+Sesión   : user_id=2 username=makrom65
+SQL      : SELECT personaje_id AS id, nombre AS name, imagen AS image, especie AS species, estado AS status, genero AS gender, origen AS origin_name, ubicacion AS location_name, fecha_agregado FROM dbo.PersonajesFavoritos WHERE usuario_id = ? ORDER BY fecha_agregado DESC
+Params   : [2]
+Result   : {"ok":true,"filas_afectadas":-1}
+================================================================
+[2026-05-21 20:22:15.314] CONEXIÓN ABIERTA
+Petición : GET /aplicacion_dinamica/api/hangman.php  (IP: ::1)
+Sesión   : user_id=2 username=makrom65
+SQL      : sqlsrv:Server=localhost,1433;Database=RickMortyApp;TrustServerCertificate=true;Encrypt=true
+Params   : {"user":"dba.eam"}
+Result   : true
+================================================================
+[2026-05-21 20:22:15.316] STATEMENT EXECUTE
+Petición : GET /aplicacion_dinamica/api/hangman.php  (IP: ::1)
+Sesión   : user_id=2 username=makrom65
+SQL      : SELECT victorias, derrotas, racha_actual, racha_maxima FROM dbo.EstadisticasAhorcado WHERE usuario_id = ?
+Params   : [2]
+Result   : {"ok":true,"filas_afectadas":-1}
+================================================================
+[2026-05-22 01:17:01.428] CONEXIÓN ABIERTA
+Petición : POST /aplicacion_dinamica/api/login.php  (IP: ::1)
+Sesión   : no autenticado
+SQL      : sqlsrv:Server=localhost,1433;Database=RickMortyApp;TrustServerCertificate=true;Encrypt=true
+Params   : {"user":"dba.eam"}
+Result   : true
+================================================================
+[2026-05-22 01:17:01.452] STATEMENT EXECUTE
+Petición : POST /aplicacion_dinamica/api/login.php  (IP: ::1)
+Sesión   : no autenticado
+SQL      : SELECT id, username, password_hash FROM dbo.Usuarios WHERE username = ?
+Params   : ["makrom25"]
+Result   : {"ok":true,"filas_afectadas":0}
+================================================================
+[2026-05-22 01:17:12.710] CONEXIÓN ABIERTA
+Petición : POST /aplicacion_dinamica/api/register.php  (IP: ::1)
+Sesión   : no autenticado
+SQL      : sqlsrv:Server=localhost,1433;Database=RickMortyApp;TrustServerCertificate=true;Encrypt=true
+Params   : {"user":"dba.eam"}
+Result   : true
+================================================================
+[2026-05-22 01:17:12.713] STATEMENT EXECUTE
+Petición : POST /aplicacion_dinamica/api/register.php  (IP: ::1)
+Sesión   : no autenticado
+SQL      : SELECT id FROM dbo.Usuarios WHERE username = ?
+Params   : ["juan"]
+Result   : {"ok":true,"filas_afectadas":0}
+================================================================
+[2026-05-22 01:17:12.807] BEGIN TRANSACTION
+Petición : POST /aplicacion_dinamica/api/register.php  (IP: ::1)
+Sesión   : no autenticado
+Params   : (sin parámetros)
+Result   : true
+================================================================
+[2026-05-22 01:17:12.814] STATEMENT EXECUTE
+Petición : POST /aplicacion_dinamica/api/register.php  (IP: ::1)
+Sesión   : no autenticado
+SQL      : INSERT INTO dbo.Usuarios (username, password_hash) OUTPUT INSERTED.id VALUES (?, ?)
+Params   : ["juan","$2y$10$eELk2ujGTq4WrRwrBlmFcumCRoknwwUaB3gtJ5zP9M/7J80B254OO"]
+Result   : {"ok":true,"filas_afectadas":-1}
+================================================================
+[2026-05-22 01:17:12.826] STATEMENT EXECUTE
+Petición : POST /aplicacion_dinamica/api/register.php  (IP: ::1)
+Sesión   : no autenticado
+SQL      : INSERT INTO dbo.EstadisticasAhorcado (usuario_id) VALUES (?)
+Params   : [3]
+Result   : {"ok":true,"filas_afectadas":1}
+================================================================
+[2026-05-22 01:17:12.827] COMMIT
+Petición : POST /aplicacion_dinamica/api/register.php  (IP: ::1)
+Sesión   : no autenticado
+Params   : (sin parámetros)
+Result   : true
+================================================================
+[2026-05-22 01:17:13.018] CONEXIÓN ABIERTA
+Petición : GET /aplicacion_dinamica/api/favorites.php  (IP: ::1)
+Sesión   : user_id=3 username=juan
+SQL      : sqlsrv:Server=localhost,1433;Database=RickMortyApp;TrustServerCertificate=true;Encrypt=true
+Params   : {"user":"dba.eam"}
+Result   : true
+================================================================
+[2026-05-22 01:17:13.025] STATEMENT EXECUTE
+Petición : GET /aplicacion_dinamica/api/favorites.php  (IP: ::1)
+Sesión   : user_id=3 username=juan
+SQL      : SELECT personaje_id AS id, nombre AS name, imagen AS image, especie AS species, estado AS status, genero AS gender, origen AS origin_name, ubicacion AS location_name, fecha_agregado FROM dbo.PersonajesFavoritos WHERE usuario_id = ? ORDER BY fecha_agregado DESC
+Params   : [3]
+Result   : {"ok":true,"filas_afectadas":0}
+================================================================
+[2026-05-22 01:17:13.078] CONEXIÓN ABIERTA
+Petición : GET /aplicacion_dinamica/api/hangman.php  (IP: ::1)
+Sesión   : user_id=3 username=juan
+SQL      : sqlsrv:Server=localhost,1433;Database=RickMortyApp;TrustServerCertificate=true;Encrypt=true
+Params   : {"user":"dba.eam"}
+Result   : true
+================================================================
+[2026-05-22 01:17:13.082] STATEMENT EXECUTE
+Petición : GET /aplicacion_dinamica/api/hangman.php  (IP: ::1)
+Sesión   : user_id=3 username=juan
+SQL      : SELECT victorias, derrotas, racha_actual, racha_maxima FROM dbo.EstadisticasAhorcado WHERE usuario_id = ?
+Params   : [3]
+Result   : {"ok":true,"filas_afectadas":-1}
+================================================================
+[2026-05-22 01:18:09.533] CONEXIÓN ABIERTA
+Petición : GET /aplicacion_dinamica/api/favorites.php  (IP: ::1)
+Sesión   : user_id=3 username=juan
+SQL      : sqlsrv:Server=localhost,1433;Database=RickMortyApp;TrustServerCertificate=true;Encrypt=true
+Params   : {"user":"dba.eam"}
+Result   : true
+================================================================
+[2026-05-22 01:18:09.535] STATEMENT EXECUTE
+Petición : GET /aplicacion_dinamica/api/favorites.php  (IP: ::1)
+Sesión   : user_id=3 username=juan
+SQL      : SELECT personaje_id AS id, nombre AS name, imagen AS image, especie AS species, estado AS status, genero AS gender, origen AS origin_name, ubicacion AS location_name, fecha_agregado FROM dbo.PersonajesFavoritos WHERE usuario_id = ? ORDER BY fecha_agregado DESC
+Params   : [3]
+Result   : {"ok":true,"filas_afectadas":0}
+================================================================
+[2026-05-22 01:18:09.558] CONEXIÓN ABIERTA
+Petición : GET /aplicacion_dinamica/api/hangman.php  (IP: ::1)
+Sesión   : user_id=3 username=juan
+SQL      : sqlsrv:Server=localhost,1433;Database=RickMortyApp;TrustServerCertificate=true;Encrypt=true
+Params   : {"user":"dba.eam"}
+Result   : true
+================================================================
+[2026-05-22 01:18:09.564] STATEMENT EXECUTE
+Petición : GET /aplicacion_dinamica/api/hangman.php  (IP: ::1)
+Sesión   : user_id=3 username=juan
+SQL      : SELECT victorias, derrotas, racha_actual, racha_maxima FROM dbo.EstadisticasAhorcado WHERE usuario_id = ?
+Params   : [3]
+Result   : {"ok":true,"filas_afectadas":-1}
+================================================================
+[2026-05-22 01:18:18.578] CONEXIÓN ABIERTA
+Petición : POST /aplicacion_dinamica/api/hangman.php  (IP: ::1)
+Sesión   : user_id=3 username=juan
+SQL      : sqlsrv:Server=localhost,1433;Database=RickMortyApp;TrustServerCertificate=true;Encrypt=true
+Params   : {"user":"dba.eam"}
+Result   : true
+================================================================
+[2026-05-22 01:18:18.580] STATEMENT EXECUTE
+Petición : POST /aplicacion_dinamica/api/hangman.php  (IP: ::1)
+Sesión   : user_id=3 username=juan
+SQL      : SELECT victorias, derrotas, racha_actual, racha_maxima FROM dbo.EstadisticasAhorcado WHERE usuario_id = ?
+Params   : [3]
+Result   : {"ok":true,"filas_afectadas":-1}
+================================================================
+[2026-05-22 01:18:18.585] STATEMENT EXECUTE
+Petición : POST /aplicacion_dinamica/api/hangman.php  (IP: ::1)
+Sesión   : user_id=3 username=juan
+SQL      : UPDATE dbo.EstadisticasAhorcado SET derrotas = derrotas + 1, racha_actual = 0, fecha_actualizacion = GETDATE() WHERE usuario_id = ?
+Params   : [3]
+Result   : {"ok":true,"filas_afectadas":1}
+================================================================
+[2026-05-22 01:18:18.586] STATEMENT EXECUTE
+Petición : POST /aplicacion_dinamica/api/hangman.php  (IP: ::1)
+Sesión   : user_id=3 username=juan
+SQL      : SELECT victorias, derrotas, racha_actual, racha_maxima FROM dbo.EstadisticasAhorcado WHERE usuario_id = ?
+Params   : [3]
+Result   : {"ok":true,"filas_afectadas":-1}
+================================================================
+[2026-05-22 01:26:04.738] CONEXIÓN ABIERTA
+Petición : GET /aplicacion_dinamica/api/favorites.php  (IP: ::1)
+Sesión   : user_id=3 username=juan
+SQL      : sqlsrv:Server=localhost,1433;Database=RickMortyApp;TrustServerCertificate=true;Encrypt=true
+Params   : {"user":"dba.eam"}
+Result   : true
+================================================================
+[2026-05-22 01:26:04.761] STATEMENT EXECUTE
+Petición : GET /aplicacion_dinamica/api/favorites.php  (IP: ::1)
+Sesión   : user_id=3 username=juan
+SQL      : SELECT personaje_id AS id, nombre AS name, imagen AS image, especie AS species, estado AS status, genero AS gender, origen AS origin_name, ubicacion AS location_name, fecha_agregado FROM dbo.PersonajesFavoritos WHERE usuario_id = ? ORDER BY fecha_agregado DESC
+Params   : [3]
+Result   : {"ok":true,"filas_afectadas":0}
+================================================================
+[2026-05-22 01:26:04.769] CONEXIÓN ABIERTA
+Petición : GET /aplicacion_dinamica/api/hangman.php  (IP: ::1)
+Sesión   : user_id=3 username=juan
+SQL      : sqlsrv:Server=localhost,1433;Database=RickMortyApp;TrustServerCertificate=true;Encrypt=true
+Params   : {"user":"dba.eam"}
+Result   : true
+================================================================
+[2026-05-22 01:26:04.773] STATEMENT EXECUTE
+Petición : GET /aplicacion_dinamica/api/hangman.php  (IP: ::1)
+Sesión   : user_id=3 username=juan
+SQL      : SELECT victorias, derrotas, racha_actual, racha_maxima FROM dbo.EstadisticasAhorcado WHERE usuario_id = ?
+Params   : [3]
+Result   : {"ok":true,"filas_afectadas":-1}
